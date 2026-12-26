@@ -19,6 +19,8 @@ main{max-width:1240px;margin:auto;padding:24px 22px 70px}.view{display:none}.vie
 @media(max-width:900px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hint-select-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-grid{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.top-inner{grid-template-columns:1fr;gap:8px;padding:8px 12px 9px}.brand-mini{display:none}.timer-area{display:grid;grid-template-columns:auto 1fr;gap:10px}.timer-display{font-size:29px;min-width:93px}.timer-controls{gap:5px}.timer-btn{font-size:11px;padding:7px 10px}.minute-set{font-size:10px}.minute-set input{width:48px;padding:6px 3px}.timer-note{display:none}.nav{padding:0 8px}.nav button{padding:10px 11px;font-size:12px}main{padding:15px 12px 50px}.hero{min-height:420px;padding:27px 23px;background-position:58% center}.hero h1{font-size:48px}.hero-desc{font-size:13px}.section-head{margin-top:28px}.character-grid{grid-template-columns:1fr;gap:10px}.character-card{grid-template-columns:95px 1fr;min-height:144px}.character-card img{min-height:144px}.field-card{grid-template-columns:37% 1fr;min-height:190px}.field-art{min-height:190px;padding:7px}.field-copy{padding:13px}.field-copy h3{font-size:16px}.field-copy p{font-size:11px}.hint-select-grid{grid-template-columns:1fr 1fr;gap:8px}.hint-person{gap:8px;padding:9px}.hint-person img{width:40px;height:52px}.hint-person b{font-size:12px}.hint-person span{font-size:9px}.final-hint-layout{grid-template-columns:1fr}.final-person-list{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}.section-head p{display:none}}
 @media(max-width:380px){.timer-area{grid-template-columns:82px 1fr}.timer-display{font-size:25px;min-width:82px}.timer-controls{justify-content:flex-start}.minute-set{width:100%}.hint-select-grid{grid-template-columns:1fr}}
+
+.public-hint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.public-hint-card{display:flex;flex-direction:column;gap:12px;text-align:left;padding:20px;border:1px solid rgba(210,177,120,.34);border-radius:16px;background:linear-gradient(145deg,#1b2939,#101822);color:#eee4d4;cursor:pointer;min-height:150px;transition:border-color .2s,background .2s}.public-hint-card:hover{border-color:var(--gold)}.public-hint-card[aria-expanded="true"]{background:linear-gradient(145deg,#f0e5d1,#e4d3b6);color:#2a2521;border-color:var(--gold)}.public-hint-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.public-hint-label{font-size:10px;letter-spacing:.16em;color:var(--gold2);font-weight:800}.public-hint-card[aria-expanded="true"] .public-hint-label{color:#80643b}.public-hint-status{font-size:10px;color:#b9b1a4}.public-hint-card[aria-expanded="true"] .public-hint-status{color:#6c604f}.public-hint-card strong{font-family:Georgia,serif;font-size:20px;font-weight:600}.public-hint-body{font-size:14px;line-height:1.9;padding-top:12px;border-top:1px solid rgba(130,105,70,.3)}@media(max-width:620px){.public-hint-grid{grid-template-columns:1fr}.public-hint-card{padding:17px}}
 </style>
 </head>
 <body>
@@ -40,6 +42,7 @@ main{max-width:1240px;margin:auto;padding:24px 22px 70px}.view{display:none}.vie
   <button data-tab="characters" aria-selected="false">등장인물</button>
   <button data-tab="field" aria-selected="false">현장 자료실</button>
   <button data-tab="hints" aria-selected="false">인물별 힌트</button>
+  <button data-tab="public" aria-selected="false">공용 힌트</button>
   <button data-tab="final" aria-selected="false">마지막 5분</button>
  </nav></div>
 </header>
@@ -78,6 +81,14 @@ main{max-width:1240px;margin:auto;padding:24px 22px 70px}.view{display:none}.vie
  <div class="hint-select-grid" id="hintPeople"></div>
  <div class="hint-stage" id="hintStage"><div class="hint-empty">확인할 인물을 먼저 선택해 주세요.<br>인물을 선택하기 전에는 힌트 키워드가 표시되지 않습니다.</div></div>
  <div class="privacy-note">힌트는 선택한 인물에 한해 표시됩니다. 다른 인물의 정보를 열람하기 전에 게임 진행 규칙을 확인해 주세요.</div>
+</section>
+<section class="view" id="view-public">
+ <div class="section-head"><div><div class="section-label">PUBLIC CLUES · OPTIONAL</div><h2>공용 힌트</h2></div><p>진행 상황에 따라 필요한 힌트를 터치해 공개하세요. 한 번 공개한 힌트는 계속 열려 있습니다.</p></div>
+ <div class="public-hint-grid" id="publicHintGrid">
+  <button class="public-hint-card" type="button" data-public-hint="a" aria-expanded="false"><span class="public-hint-top"><span class="public-hint-label">PUBLIC HINT A</span><span class="public-hint-status">비공개 · 터치하여 공개</span></span><strong>기록이 증명하는 범위</strong><span class="public-hint-body" hidden>현장 기록의 시각은 그 기록이 남은 순간을 보여줄 뿐, 그 전후 내내 같은 장소에 있었다는 뜻은 아닙니다. 프런트 호출·전화 기록과 사진 시각을 연속적인 현장 체류의 증거로 취급하지 말고, 각 기록이 실제로 확인해 주는 범위를 비교하세요.</span></button>
+  <button class="public-hint-card" type="button" data-public-hint="b" aria-expanded="false"><span class="public-hint-top"><span class="public-hint-label">PUBLIC HINT B</span><span class="public-hint-status">비공개 · 터치하여 공개</span></span><strong>과거 기록과 현재 구조</strong><span class="public-hint-body" hidden>2009년 보수 기록에는 손님용 복도 측 출입 구조를 변경하라는 작업 지시가 남아 있습니다. 그러나 작업 지시만으로 실제 완공 상태나 현재의 세부 구조를 확정할 수는 없습니다. 과거 기록과 실측 자료, 현장에서 확인된 흔적을 서로 대조하세요.</span></button>
+ </div>
+ <p class="privacy-note">공용 힌트는 진행자가 공개 시점을 결정합니다. 타이머와 연동되지 않으며, 각 힌트는 터치한 뒤 상시 공개됩니다.</p>
 </section>
 <section class="view" id="view-final">
  <div class="section-head"><div><div class="section-label">FINAL 05:00</div><h2>마지막 5분 보충 정보</h2></div><p>타이머가 05:00 이하가 되면 잠금이 해제됩니다.</p></div>
@@ -227,6 +238,12 @@ function renderSelectedHint(){if(!selectedHintPerson){hintStage.innerHTML='<div 
  hintStage.innerHTML=`<div class="panel"><div class="section-label">SELECTED CHARACTER</div><h3 class="serif" style="font-size:21px;margin:4px 0 2px">${selectedHintPerson.name}</h3><p style="margin:0;color:#a99f91;font-size:11px">확인할 키워드를 선택하세요.</p><div class="keyword-row">${selectedHintPerson.keywords.map((k,i)=>`<button class="keyword-btn" data-keyword="${i}">${i===0?'A':'B'}　${k}</button>`).join('')}</div><div id="hintClueArea"><div class="hint-empty">키워드를 선택하면 해당 힌트가 나타납니다.</div></div></div>`;
  hintStage.querySelectorAll('[data-keyword]').forEach(btn=>btn.addEventListener('click',()=>{selectedKeyword=Number(btn.dataset.keyword);hintStage.querySelectorAll('.keyword-btn').forEach(x=>x.classList.toggle('active',x===btn));const clue=selectedHintPerson.hints[selectedKeyword];document.getElementById('hintClueArea').innerHTML=`<div class="clue-box"><div class="clue-kicker">PERSONAL CLUE · ${selectedKeyword===0?'A':'B'}</div><h3>${selectedHintPerson.keywords[selectedKeyword]}</h3><p>${clue}</p></div>`;}));
 }
+
+// Public hints: manual reveal, persistent for this browser origin.
+const PUBLIC_HINT_KEY='ryokan_public_hints_open_v1';
+function readPublicHints(){try{const v=JSON.parse(localStorage.getItem(PUBLIC_HINT_KEY)||'{}');document.querySelectorAll('[data-public-hint]').forEach(card=>{const opened=v[card.dataset.publicHint]===true;card.setAttribute('aria-expanded',String(opened));card.querySelector('.public-hint-body').hidden=!opened;card.querySelector('.public-hint-status').textContent=opened?'공개됨 · 계속 표시':'비공개 · 터치하여 공개';});}catch(e){}}
+document.getElementById('publicHintGrid').addEventListener('click',e=>{const card=e.target.closest('[data-public-hint]');if(!card)return;let v={};try{v=JSON.parse(localStorage.getItem(PUBLIC_HINT_KEY)||'{}');}catch(err){}v[card.dataset.publicHint]=true;try{localStorage.setItem(PUBLIC_HINT_KEY,JSON.stringify(v));}catch(err){}readPublicHints();});
+readPublicHints();
 
 // Final-five-minute hint lock
 const finalLocked=document.getElementById('finalLocked'),finalUnlocked=document.getElementById('finalUnlocked'),lockTimer=document.getElementById('lockTimer'),finalPeople=document.getElementById('finalPeople'),finalReveal=document.getElementById('finalReveal');
